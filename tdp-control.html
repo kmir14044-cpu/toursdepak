@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Control Panel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login">
+  <div class="loginBox">
+    <div class="brand"><span class="logoMark">TD</span><span>TOURS DE<br>PAKISTN</span></div>
+    <h1>Control Panel</h1>
+    <p>Authorized team access only.</p>
+    <div class="field"><label>Username</label><input id="user" autocomplete="username"></div>
+    <div class="field"><label>Password</label><input id="pass" type="password" autocomplete="current-password"></div>
+    <button class="btn full" onclick="login()">Login</button>
+    <p id="msg"></p>
+  </div>
+  <script src="database.js"></script>
+  <script src="site-config.js"></script>
+  <script>
+    function login() {
+      const d = getStore();
+      const savedMatch = user.value === d.admin.username && pass.value === d.admin.password;
+      const defaultMatch = user.value === TDP_DEFAULT_DATA.admin.username && pass.value === TDP_DEFAULT_DATA.admin.password;
+      if (savedMatch || defaultMatch) {
+        if (defaultMatch && !savedMatch) {
+          d.admin = { ...TDP_DEFAULT_DATA.admin };
+          setStore(d);
+        }
+        sessionStorage.setItem('tdpAdmin', 'yes');
+        location.replace('admin.html');
+      } else {
+        msg.textContent = 'Invalid login';
+      }
+    }
+  </script>
+</body>
+</html>

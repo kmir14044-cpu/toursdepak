@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tours De Pakistn | Trip Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="designerBody">
+  <nav class="nav cleanNav">
+    <div class="container navin">
+      <a class="brand" href="index.html"><span class="logoMark">TD</span><span>TOURS DE<br>PAKISTN</span></a>
+      <div class="links"><a href="#tripDesigner">Trip Designer</a><a href="#itinerary">Itinerary</a><a href="#experiences">Places</a></div>
+      <div class="navActions">
+        <div class="accountMenu hidden" id="accountMenu">
+          <button class="accountTrigger" id="accountTrigger" type="button" aria-expanded="false">
+            <span class="avatar" id="accountAvatar">U</span>
+            <span class="accountName" id="accountName">User</span>
+            <span class="chev" aria-hidden="true"></span>
+          </button>
+          <div class="accountDropdown hidden" id="accountDropdown">
+            <div class="accountSummary"><b id="accountFullName">User</b><small id="accountEmail">user@email.com</small></div>
+            <button type="button" id="accountTripsBtn">My trip enquiries</button>
+            <button type="button" id="signOutBtn">Sign out</button>
+          </div>
+        </div>
+        <button class="btn small alt" id="authOpenBtn" type="button">Sign in</button>
+        <a class="btn small" id="navWhatsapp" href="https://wa.me/923703049245">Talk to Expert</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="modernHero">
+    <div class="heroOverlay"></div>
+    <div class="container heroIntro">
+      <!-- <span class="heroIcon" aria-hidden="true"></span> -->
+      <h1>Design your perfect Pakistan journey</h1>
+    </div>
+  </header>
+
+  <main class="container modernMain" id="tripDesigner">
+    <section class="wizardCard">
+      <div class="wizardSteps" id="wizardSteps"></div>
+      <div class="wizardGrid">
+        <div class="formIntro"><div><b>Build your trip</b></div></div>
+        <div class="field big"><label>Trip Start Date <b>*</b></label><input id="startDate" type="date"></div>
+        
+        <div class="field big"><label>Starting City <b>*</b></label><select id="city"><option value="">Select starting city</option><option>Islamabad</option><option>Lahore</option><option>Karachi</option></select></div>
+        <div class="field big"><label>Destination <b>*</b></label><select id="destination"></select></div>
+        <div class="field big"><label>Duration <b>*</b></label><select id="days"><option value="">Select duration</option><option value="3">3 Days</option><option value="5">5 Days</option><option value="6">6 Days</option><option value="7">7 Days</option><option value="10">10 Days</option><option value="14">14 Days</option></select></div>
+        <div class="field big"><label>Hotel Type <b>*</b></label><select id="hotel"><option value="">Select hotel category</option></select></div>
+        <div class="field big mediaField previewOnly"><label>Available Hotels</label><div id="hotelPreview"></div></div>
+        <div class="miniPanel guestsBox">
+          <h3>Guests</h3>
+          <div class="counterRow"><span>Adults <b>*</b></span><button type="button" class="circleBtn" data-counter="adults" data-dir="-1">&minus;</button><strong id="adultsVal">2</strong><button type="button" class="circleBtn" data-counter="adults" data-dir="1">+</button></div>
+          <div class="counterRow"><span>Children</span><button type="button" class="circleBtn" data-counter="children" data-dir="-1">&minus;</button><strong id="childrenVal">0</strong><button type="button" class="circleBtn" data-counter="children" data-dir="1">+</button></div>
+          <div id="childAges" class="childAges"></div>
+        </div>
+        <div class="miniPanel roomsBox">
+          <h3>Rooms</h3>
+          <div class="counterRow"><span>Number of Rooms</span><button type="button" class="circleBtn" data-counter="rooms" data-dir="-1">&minus;</button><strong id="roomsVal">1</strong><button type="button" class="circleBtn" data-counter="rooms" data-dir="1">+</button></div>
+        </div>
+        <div class="field big transportField mediaField"><label>Vehicle <b>*</b></label><select id="transport"><option value="">Select vehicle</option></select><div id="transportPreview"></div></div>
+      </div>
+      <div class="wizardFooter">
+        <div id="summaryTags" class="summaryTags"></div>
+        <button class="btn redBtn" id="designBtn" disabled>View Itinerary</button>
+        <p class="helper"><span class="helpIcon" aria-hidden="true"></span>If you need free assistance, provide details - call us: <b>+92 370 3049246</b></p>
+      </div>
+    </section>
+
+    <section class="resultBar hidden" id="resultBar"><div><span class="pill greenPill">Live estimate</span><h2 id="previewTitle">7 Days Deluxe Hunza Trip</h2><p id="previewMeta">2 Adults | 1 Room | From Islamabad</p></div><div class="resultActions"><span>Starting from</span><strong id="price">PKR 420,000</strong><div class="resultButtons"><button class="btn small alt" id="editTripBtn" type="button">Edit Trip</button><button class="btn small" id="bookTripBtn" type="button">Book Now</button></div></div></section>
+    <section class="panel simplePanel hidden" id="itinerary"><div class="sectionTitle"><div><h2>Day-by-Day Itinerary</h2><p>Live route timeline with selected hotel, room and transport options.</p></div><button class="btn small alt" id="editTripBtn2" type="button">Edit Details</button></div><div id="changeOptions" class="changeOptions"></div><div class="itinerary" id="itineraryList"></div></section>
+    <section class="panel simplePanel hidden" id="experiences"><div class="sectionTitle"><div><h2>Places covered</h2><p>Key sights included across this route.</p></div></div><div class="expGrid placesGrid" id="expGrid"></div></section>
+    <section class="footerCta lightCta hidden" id="helpCta"><div><h2>Ready to book?</h2><p>Book this trip or send your selections to our travel expert on WhatsApp.</p></div><div class="ctaActions"><button class="btn" id="bookTripBtn2" type="button">Book This Trip</button><a class="btn alt" id="whatsappCta" href="https://wa.me/923703049245">Chat on WhatsApp</a></div></section>
+  </main>
+
+  <div class="authModal hidden" id="authModal" aria-hidden="true">
+    <div class="authBackdrop" data-auth-close></div>
+    <div class="authCard" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="authClose" type="button" data-auth-close aria-label="Close">x</button>
+      <div class="authTabs">
+        <button type="button" class="active" data-auth-tab="signin">Sign in</button>
+        <button type="button" data-auth-tab="signup">Sign up</button>
+      </div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p id="authSubtitle">Sign in to book and save your trip enquiry.</p>
+      <div class="authMsg" id="authMsg"></div>
+      <form class="authForm" id="signinForm">
+        <label>Email<input id="signinEmail" type="email" autocomplete="email" required></label>
+        <label>Password<input id="signinPassword" type="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Sign in & Book</button>
+      </form>
+      <form class="authForm hidden" id="signupForm">
+        <label>Full Name<input id="signupName" type="text" autocomplete="name" required></label>
+        <label>Email<input id="signupEmail" type="email" autocomplete="email" required></label>
+        <label>WhatsApp Number<input id="signupPhone" type="tel" autocomplete="tel" required></label>
+        <label>Password<input id="signupPassword" type="password" autocomplete="new-password" minlength="6" required></label>
+        <button class="btn" type="submit">Create Account & Book</button>
+      </form>
+    </div>
+  </div>
+  <script src="database.js"></script>
+  <script src="site-config.js"></script>
+  <script src="sheets-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
